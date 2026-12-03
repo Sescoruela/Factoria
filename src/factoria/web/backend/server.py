@@ -350,6 +350,7 @@ class FactoriaWebHandler(BaseHTTPRequestHandler):
             "/assets/configuration.js",
             "/assets/agents.js",
             "/assets/skills.js",
+            "/assets/project-mcp.js",
             "/assets/templates.js",
             "/assets/workflows.js",
             "/assets/workflow-canvas.js",

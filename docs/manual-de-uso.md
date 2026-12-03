@@ -157,6 +157,20 @@ revisión disponible. Escribe un tema en **Buscar en los documentos** y pulsa
 un resultado para saltar a su sección. Si cambias los archivos fuera de
 Factoría, pulsa **Actualizar memoria**.
 
+### Gestionar servidores MCP
+
+En **Configurar proyecto → MCP**, elige Codex u OpenCode. Abre un archivo local
+o pega una configuración JSON con `mcpServers`, un bloque TOML con
+`[mcp_servers.nombre]` o la sección MCP de OpenCode. Admite procesos locales
+con `command` y `args`, y servidores remotos con `url`. Los registros
+importados se guardan desactivados.
+
+Usa **Activar** o **Desactivar** en cada servidor y vuelve a abrir la sesión
+del proveedor. Los estados de Codex y OpenCode son independientes. Factoría
+guarda la configuración en el proyecto y deja las credenciales en manos del
+proveedor. Los archivos que Git ya sigue se muestran en solo lectura.
+Para los proyectos con `opencode.jsonc`, cambia sus MCP desde ese archivo.
+
 ### Compartir agentes y skills
 
 En **Agentes** o **Skills**, abre **Importar y exportar**. Elige el tipo de

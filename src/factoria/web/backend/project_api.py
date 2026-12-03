@@ -11,6 +11,7 @@ PROJECT_RESOURCE_ROUTES = frozenset(
         "/api/config/apply",
         "/api/project/relations",
         "/api/project/memory-review",
+        "/api/project/mcp",
         "/api/project/memory-documents",
         "/api/resource/list",
         "/api/resource/preview",
@@ -24,6 +25,18 @@ PROJECT_RESOURCE_ROUTES = frozenset(
 
 
 def handle_project_post(self, path: str) -> None:
+    if path == "/api/project/mcp":
+        from factoria.application.projects.mcp import manage_project_mcp
+
+        if not 0 <= int(self.headers.get("Content-Length", "0")) <= 512 * 1024:
+            raise ValueError("Solicitud MCP demasiado grande.")
+        project = self._active_project()
+        data = self._body()
+        if project is None or data.get("project_path") != str(project):
+            self._json({"error": "El proyecto seleccionado cambió. Vuelve a abrirlo."}, 409)
+            return
+        self._json(manage_project_mcp(project, data.get("provider"), data))
+        return
     if path == "/api/project/memory-documents":
         from factoria.application.projects.memory_viewer import read_memory_documents
 

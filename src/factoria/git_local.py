@@ -73,7 +73,8 @@ def ensure_local_project_files(root: Path, paths: Iterable[str] = ()) -> None:
     extra = tuple(
         f"/{path}".encode("utf-8")
         for path in sorted(paths)
-        if path == "AGENTS.md" or path.startswith("docs/memoria/")
+        if path in {"AGENTS.md", ".codex/config.toml", "opencode.json"}
+        or path.startswith("docs/memoria/")
     )
     with _EXCLUDE_LOCK:
         exclude.parent.mkdir(parents=True, exist_ok=True)
